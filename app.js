@@ -92,6 +92,7 @@ const KINDS = ["米面", "荤菜", "素菜", "汤", "小吃"];
 
 const STORAGE_CUSTOM = "meal-custom";
 const STORAGE_RECENT = "meal-recent";
+const STORAGE_HIDDEN = "meal-hidden";
 const RECENT_LIMIT = 8; // 最近抽到过的 8 道，暂时不再抽到
 
 
@@ -120,6 +121,7 @@ function saveList(key, list) {
 
 let custom = loadList(STORAGE_CUSTOM); // 自己加的菜
 let recent = loadList(STORAGE_RECENT); // 最近抽到的菜名
+let hiddenNames = loadList(STORAGE_HIDDEN); // 被藏起来的内置菜名
 let filterKind = "all";                // 当前筛选的类型
 let avoidSpicy = false;                // 是否避开辣
 let rolling = false;                   // 是否正在滚动，防止连点
@@ -145,6 +147,10 @@ const addSpicyEl = document.getElementById("add-spicy");
 const addHintEl = document.getElementById("add-hint");
 const mineEl = document.getElementById("mine");
 const mineEmptyEl = document.getElementById("mine-empty");
+const editSearchEl = document.getElementById("edit-search");
+const editListEl = document.getElementById("edit-list");
+const editCountEl = document.getElementById("edit-count");
+const restoreAllBtn = document.getElementById("restore-all");
 
 
 /* =========================================================
@@ -218,7 +224,8 @@ function getPool() {
   return all.filter(function (dish) {
     const kindOk = filterKind === "all" || dish.kind === filterKind;
     const spicyOk = !avoidSpicy || !dish.spicy;
-    return kindOk && spicyOk;
+    const notHidden = hiddenNames.indexOf(dish.name) === -1;
+    return kindOk && spicyOk && notHidden;
   });
 }
 
@@ -400,7 +407,73 @@ addForm.addEventListener("submit", function (event) {
 
 
 /* =========================================================
-   8. 事件绑定 + 初始化
+   8. 编辑内置菜单：藏起来 / 恢复
+   藏起来 = 记下菜名，抽签时跳过它。菜本身还在代码里，随时能放回来。
+   ========================================================= */
+
+function isHidden(name) {
+  return hiddenNames.indexOf(name) !== -1;
+}
+
+function renderEditList() {
+  const keyword = editSearchEl.value.trim().toLowerCase();
+
+  editListEl.textContent = "";
+
+  const items = BUILTIN.filter(function (dish) {
+    return keyword === "" || dish.name.toLowerCase().indexOf(keyword) !== -1;
+  });
+
+  if (items.length === 0) {
+    const none = document.createElement("li");
+    none.className = "empty";
+    none.textContent = "没有匹配的菜名。";
+    editListEl.appendChild(none);
+  }
+
+  items.forEach(function (dish) {
+    const hidden = isHidden(dish.name);
+
+    const li = document.createElement("li");
+    li.className = "edit-item" + (hidden ? " is-hidden" : "");
+
+    const name = document.createElement("span");
+    name.className = "mine-name";
+    name.textContent = dish.name;
+
+    const kind = document.createElement("span");
+    kind.className = "mine-kind";
+    kind.textContent = dish.kind + (dish.spicy ? " · 辣" : "");
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "edit-btn" + (hidden ? " is-restore" : "");
+    btn.textContent = hidden ? "恢复" : "隐藏";
+    btn.setAttribute("aria-label", (hidden ? "恢复：" : "隐藏：") + dish.name);
+
+    btn.addEventListener("click", function () {
+      if (isHidden(dish.name)) {
+        hiddenNames = hiddenNames.filter(function (n) { return n !== dish.name; });
+      } else {
+        hiddenNames = hiddenNames.concat(dish.name);
+      }
+      saveList(STORAGE_HIDDEN, hiddenNames);
+      renderEditList();
+      renderPoolCount();
+      resetSlot();
+    });
+
+    li.append(name, kind, btn);
+    editListEl.appendChild(li);
+  });
+
+  editCountEl.textContent = "内置 " + BUILTIN.length + " 道，已隐藏 " + hiddenNames.length + " 道";
+  restoreAllBtn.hidden = hiddenNames.length === 0;
+}
+
+
+/* =========================================================
+   9. 事件绑定 + 初始化
    ========================================================= */
 
 drawBtn.addEventListener("click", draw);
@@ -411,9 +484,20 @@ noSpicyEl.addEventListener("change", function () {
   resetSlot();
 });
 
+editSearchEl.addEventListener("input", renderEditList);
+
+restoreAllBtn.addEventListener("click", function () {
+  hiddenNames = [];
+  saveList(STORAGE_HIDDEN, hiddenNames);
+  renderEditList();
+  renderPoolCount();
+  resetSlot();
+});
+
 renderClock();
 renderChips();
 renderMine();
+renderEditList();
 renderPoolCount();
 resetSlot();
 

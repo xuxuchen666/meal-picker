@@ -75,6 +75,21 @@
       <p class="empty" id="mine-empty">还没有自己添加的菜，上面那行可以加。</p>
     </section>
 
+    <!-- ==================== 编辑内置菜单 ==================== -->
+    <section class="card">
+      <h2>编辑内置菜单</h2>
+      <p class="hint">不喜欢哪一道就藏起来，藏起来的不再参与抽签，随时能恢复。只影响你自己这台设备。</p>
+
+      <div class="edit-tools">
+        <label class="sr-only" for="edit-search">搜索菜名</label>
+        <input id="edit-search" type="text" maxlength="20" placeholder="搜菜名…" />
+        <button type="button" id="restore-all" class="btn small" hidden>全部恢复</button>
+      </div>
+
+      <ul class="edit-list" id="edit-list"></ul>
+      <p class="hint" id="edit-count"></p>
+    </section>
+
   </main>
 
   <footer>

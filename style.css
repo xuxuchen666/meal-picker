@@ -383,6 +383,85 @@ main {
   text-align: center;
 }
 
+/* ---------------- 编辑内置菜单 ---------------- */
+
+.edit-tools {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.edit-tools input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: .88rem;
+}
+
+.edit-tools input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.btn.small {
+  flex: none;
+  padding: 8px 14px;
+  font-size: .85rem;
+}
+
+.edit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 300px;
+  margin: 14px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.edit-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.edit-item.is-hidden { opacity: .55; }
+
+.edit-item.is-hidden .mine-name { text-decoration: line-through; }
+
+.edit-btn {
+  flex: none;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: .76rem;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+.edit-btn.is-restore {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 /* ---------------- 其他 ---------------- */
 
 footer {
