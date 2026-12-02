@@ -1,0 +1,12 @@
+# 系统自动生成的文件，不需要上传到 GitHub
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器配置文件夹
+.vscode/
+.idea/
+
+# 临时文件和日志
+*.log
+*.tmp

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>今天吃什么 · 抽签决定</title>
+  <meta name="description" content="不知道吃什么？按时段给建议，点一下抽签决定。内置 60 多道菜，也能自己加。数据只存在你自己浏览器里。" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header class="head">
+    <h1>🍜 今天吃什么</h1>
+    <p class="clock" id="clock">现在是 --:--</p>
+    <p class="tip" id="tip">点下面的按钮，让它替你决定。</p>
+  </header>
+
+  <main>
+
+    <!-- ==================== 抽签区 ==================== -->
+    <section class="card slot-card">
+      <p class="slot-label" id="slot-label">—</p>
+
+      <div class="slot">
+        <span class="slot-name" id="slot-name">?</span>
+        <span class="slot-tags" id="slot-tags"></span>
+      </div>
+
+      <button type="button" id="draw-btn" class="btn primary big">帮我决定</button>
+      <p class="hint" id="pool-count">当前可选 0 道</p>
+    </section>
+
+    <!-- ==================== 筛选 ==================== -->
+    <section class="card">
+      <h2>想吃什么类型的</h2>
+      <div class="chips" id="chips"></div>
+
+      <label class="switch">
+        <input type="checkbox" id="no-spicy" />
+        <span>不吃辣，帮我避开</span>
+      </label>
+    </section>
+
+    <!-- ==================== 我的菜单 ==================== -->
+    <section class="card">
+      <h2>我的菜单</h2>
+
+      <form id="add-form" class="add-form" autocomplete="off">
+        <label class="sr-only" for="add-name">菜名</label>
+        <input id="add-name" type="text" maxlength="20" placeholder="加一道你常吃的" required />
+
+        <label class="sr-only" for="add-kind">类型</label>
+        <select id="add-kind">
+          <option value="米面">米面</option>
+          <option value="荤菜">荤菜</option>
+          <option value="素菜">素菜</option>
+          <option value="汤">汤</option>
+          <option value="小吃">小吃</option>
+        </select>
+
+        <label class="mini-check">
+          <input type="checkbox" id="add-spicy" />
+          <span>辣</span>
+        </label>
+
+        <button type="submit" class="btn">添加</button>
+      </form>
+
+      <p class="hint" id="add-hint"></p>
+
+      <ul class="mine" id="mine"></ul>
+      <p class="empty" id="mine-empty">还没有自己添加的菜，上面那行可以加。</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>纯 HTML + CSS + JavaScript 手写 · 菜单存在你自己的浏览器里，不会上传</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
